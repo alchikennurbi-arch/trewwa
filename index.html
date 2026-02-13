@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Conference Ticket Generator</title>
+    <style>
+      #ticket-step {
+        animation: fadeIn 0.5s ease-in;
+      }
+
+      .ticket-card {
+        background-image: url("assets/images/pattern-ticket.svg"); /* Билеттің фоны */
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        width: 100%;
+        max-width: 450px;
+        height: 250px;
+        margin: 40px auto;
+        display: flex;
+        justify-content: space-between;
+        padding: 20px;
+        position: relative;
+      }
+
+      .ticket-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        text-align: left;
+        padding-left: 20px;
+      }
+
+      .user-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 10px;
+        object-fit: cover;
+      }
+
+      .ticket-user {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .ticket-number {
+        writing-mode: vertical-rl;
+        color: var(--text-gray);
+        font-size: 1.5rem;
+        opacity: 0.5;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      :root {
+        --text-white: #ffffff;
+        --text-gray: #d1d5db;
+        --accent-orange: #ff7b73;
+        --bg-input: rgba(255, 255, 255, 0.1);
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #0b051a;
+        color: var(--text-white);
+        overflow-x: hidden;
+      }
+
+      .bg-container img {
+        position: absolute;
+        z-index: -1;
+      }
+
+      .bg-main {
+        width: 100%;
+        height: 100vh;
+        object-fit: cover;
+      }
+      .pattern-squiggly-top {
+        right: 0;
+        top: 0;
+      }
+      .pattern-squiggly-bottom {
+        left: 0;
+        bottom: 0;
+      }
+
+      .container {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 40px 20px;
+        text-align: center;
+      }
+
+      header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+      }
+
+      header p {
+        color: var(--text-gray);
+        margin-bottom: 40px;
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        text-align: left;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid var(--text-gray);
+        background: var(--bg-input);
+        color: white;
+        box-sizing: border-box;
+      }
+
+      .upload-area {
+        border: 2px dashed var(--text-gray);
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        cursor: pointer;
+        background: var(--bg-input);
+      }
+
+      .btn-generate {
+        background-color: var(--accent-orange);
+        color: #0b051a;
+        border: none;
+        padding: 15px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: opacity 0.3s;
+      }
+
+      .btn-generate:hover {
+        opacity: 0.9;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-container">
+      <img class="bg-main" src="assets/images/background-desktop.png" alt="" />
+      <img class="pattern-lines" src="assets/images/pattern-lines.svg" alt="" />
+      <img
+        class="pattern-squiggly-top"
+        src="assets/images/pattern-squiggly-line-top.svg"
+        alt=""
+      />
+      <img
+        class="pattern-squiggly-bottom"
+        src="assets/images/pattern-squiggly-line-bottom-desktop.svg"
+        alt=""
+      />
+      <img
+        class="pattern-circle"
+        src="assets/images/pattern-circle.svg"
+        alt=""
+      />
+    </div>
+
+    <main class="container">
+      <header>
+        <img src="assets/images/logo-full.svg" alt="Logo" class="logo" />
+        <h1>Your Journey to Coding Conf 2025 Starts Here!</h1>
+        <p>Secure your spot at next year's biggest coding conference.</p>
+      </header>
+
+      <form id="ticketForm">
+        <div class="form-group">
+          <label>Upload Avatar</label>
+          <div class="upload-area" id="dropZone">
+            <div class="upload-icon">
+              <img src="assets/images/icon-upload.svg" alt="" />
+            </div>
+            <p>Drag and drop or click to upload</p>
+            <input
+              type="file"
+              id="fileInput"
+              hidden
+              accept="image/png, image/jpeg"
+            />
+          </div>
+          <small>Upload your photo (JPG or PNG, max size: 500KB).</small>
+        </div>
+
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" placeholder="Your Name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="example@email.com"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="github">GitHub Username</label>
+          <input type="text" id="github" placeholder="@yourusername" required />
+        </div>
+
+        <button type="submit" class="btn-generate">Generate My Ticket</button>
+      </form>
+    </main>
+
+    <main class="container">
+      <div id="form-step">
+        <header>
+          <img src="assets/images/logo-full.svg" alt="Logo" class="logo" />
+          <h1>Your Journey to Coding Conf 2025 Starts Here!</h1>
+          <p>Secure your spot at next year's biggest coding conference.</p>
+        </header>
+
+        <form id="ticketForm">
+          <div class="form-group">
+            <label>Upload Avatar</label>
+            <div class="upload-area" id="dropZone">
+              <img
+                src="assets/images/icon-upload.svg"
+                id="preview-img"
+                style="width: 40px"
+              />
+              <p id="upload-text">Drag and drop or click to upload</p>
+              <input
+                type="file"
+                id="fileInput"
+                hidden
+                accept="image/png, image/jpeg"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="fullName" placeholder="Your Name" required />
+          </div>
+
+          <div class="form-group">
+            <label>Email Address</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="example@email.com"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>GitHub Username</label>
+            <input
+              type="text"
+              id="github"
+              placeholder="@yourusername"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn-generate">Generate My Ticket</button>
+        </form>
+      </div>
+
+      <div id="ticket-step" style="display: none">
+        <header>
+          <img src="assets/images/logo-full.svg" alt="Logo" class="logo" />
+          <h1 class="congrats-text">
+            Congrats, <span id="display-name" style="color: #ff7b73"></span>!
+          </h1>
+          <p>
+            Your ticket is ready. We've emailed your ticket to <br />
+            <span id="display-email" style="color: #ff7b73"></span> and will
+            send updates.
+          </p>
+        </header>
+
+        <div class="ticket-card">
+          <div class="ticket-content">
+            <div class="ticket-header">
+              <img src="assets/images/logo-full.svg" alt="Logo" width="150" />
+              <p>Jan 31, 2025 / Austin, TX</p>
+            </div>
+            <div class="ticket-user">
+              <img src="" id="ticket-avatar" class="user-avatar" />
+              <div class="user-info">
+                <h3 id="ticket-user-name"></h3>
+                <p id="ticket-github"></p>
+              </div>
+            </div>
+          </div>
+          <div class="ticket-number">#04109</div>
+        </div>
+      </div>
+    </main>
+    <script>
+      const ticketForm = document.getElementById("ticketForm");
+      const formStep = document.getElementById("form-step");
+      const ticketStep = document.getElementById("ticket-step");
+      let avatarUrl = "";
+      document
+        .getElementById("fileInput")
+        .addEventListener("change", function (e) {
+          const file = e.target.files[0];
+          if (file) {
+            avatarUrl = URL.createObjectURL(file);
+            document.getElementById("preview-img").src = avatarUrl;
+            document.getElementById("upload-text").innerText =
+              "Image Selected!";
+          }
+        });
+      ticketForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const name = document.getElementById("fullName").value;
+        const email = document.getElementById("email").value;
+        const github = document.getElementById("github").value;
+        document.getElementById("display-name").innerText = name;
+        document.getElementById("display-email").innerText = email;
+        document.getElementById("ticket-user-name").innerText = name;
+        document.getElementById("ticket-github").innerText = github.startsWith(
+          "@",
+        )
+          ? github
+          : "@" + github;
+        if (avatarUrl) {
+          document.getElementById("ticket-avatar").src = avatarUrl;
+        }
+        formStep.style.display = "none";
+        ticketStep.style.display = "block";
+      });
+      const dropZone = document.getElementById("dropZone");
+      const fileInput = document.getElementById("fileInput");
+      dropZone.addEventListener("click", () => fileInput.click());
+      fileInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (file && file.size <= 500000) {
+          alert("File uploaded: " + file.name);
+        } else {
+          alert("File too large! Max 500KB.");
+        }
+      });
+      document.getElementById("ticketForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        alert("Creating your ticket...");
+      });
+    </script>
+  </body>
+</html>
